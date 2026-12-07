@@ -1,0 +1,19 @@
+Campus Print Application Requirements
+
+Runtime requirements
+- Android phone or tablet running Android 7.0 (API 24) or later.
+- XAMPP with Apache, PHP, and MySQL/MariaDB running for the backend.
+- PHP PDO MySQL and Fileinfo extensions enabled.
+- MySQL database created by importing api/schema.sql.
+- PHP upload limit configured to accept PDFs up to 15 MB; api/uploads must be writable by PHP.
+- USB debugging requires Android SDK Platform-Tools (ADB), a USB cable, and an authorized device.
+
+Development requirements
+- Android Studio with JDK 11.
+- Android SDK Platform 37 and the project Gradle wrapper (Gradle 9.6).
+- Internet access for Gradle to download dependencies when they are not cached.
+
+Application dependencies
+- Android libraries and test dependencies are declared in gradle/libs.versions.toml.
+- The backend uses PHP built-in extensions and PDO; it has no Composer packages.
+- The Android application is built with: gradlew.bat :app:assembleDebug

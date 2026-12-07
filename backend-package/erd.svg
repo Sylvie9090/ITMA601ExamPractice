@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="920" viewBox="0 0 1160 920" role="img" aria-labelledby="title description">
+  <title id="title">Campus print request database ERD</title>
+  <desc id="description">Users have many print requests and many API tokens. Each print request and token belongs to one user.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #202124; }
+    .table { fill: #fff; stroke: #333; stroke-width: 2; }
+    .head { fill: #e8eef5; stroke: #333; stroke-width: 2; }
+    .name { font-size: 19px; font-weight: bold; }
+    .field { font-size: 15px; }
+    .link { fill: none; stroke: #333; stroke-width: 2; }
+    .cardinality { font-size: 15px; font-weight: bold; }
+    .note { font-size: 15px; fill: #444; }
+  </style>
+
+  <text x="40" y="38" font-size="24" font-weight="bold">Campus Print Request ERD</text>
+
+  <rect class="table" x="40" y="80" width="450" height="365" rx="4"/>
+  <path class="head" d="M44 80 H486 Q490 80 490 84 V126 H40 V84 Q40 80 44 80 Z"/>
+  <text class="name" x="265" y="110" text-anchor="middle">Users</text>
+  <text class="field" x="58" y="153">INT UNSIGNED  user_id</text><text class="field" x="425" y="153">PK</text>
+  <text class="field" x="58" y="184">VARCHAR(100)  full_name</text>
+  <text class="field" x="58" y="215">VARCHAR(254)  email</text><text class="field" x="425" y="215">UQ</text>
+  <text class="field" x="58" y="246">VARCHAR(30)  phone</text><text class="field" x="425" y="246">UQ</text>
+  <text class="field" x="58" y="277">VARCHAR(50)  username</text><text class="field" x="425" y="277">UQ</text>
+  <text class="field" x="58" y="308">VARCHAR(255)  password_hash</text>
+  <text class="field" x="58" y="339">ENUM  role</text>
+  <text class="field" x="58" y="370">DATETIME  created_at</text>
+  <text class="note" x="58" y="415">role: staff_requester | print_operator</text>
+
+  <rect class="table" x="610" y="80" width="500" height="520" rx="4"/>
+  <path class="head" d="M614 80 H1106 Q1110 80 1110 84 V126 H610 V84 Q610 80 614 80 Z"/>
+  <text class="name" x="860" y="110" text-anchor="middle">PrintRequests</text>
+  <text class="field" x="628" y="153">INT UNSIGNED  request_id</text><text class="field" x="1045" y="153">PK</text>
+  <text class="field" x="628" y="184">INT UNSIGNED  requester_id</text><text class="field" x="1045" y="184">FK</text>
+  <text class="field" x="628" y="215">VARCHAR(255)  document_title</text>
+  <text class="field" x="628" y="246">INT UNSIGNED  page_count</text>
+  <text class="field" x="628" y="277">INT UNSIGNED  copies</text>
+  <text class="field" x="628" y="308">ENUM  print_mode</text>
+  <text class="field" x="628" y="339">VARCHAR(255)  file_path</text>
+  <text class="field" x="628" y="370">ENUM  status</text>
+  <text class="field" x="628" y="401">DATETIME  created_at</text>
+  <text class="field" x="628" y="432">DATETIME NULL  deleted_at</text>
+  <text class="note" x="628" y="477">print_mode: black_and_white | colour</text>
+  <text class="note" x="628" y="502">status: pending | in_progress | ready</text>
+  <text class="note" x="628" y="550">Cancelled rows are retained; deleted_at is set.</text>
+
+  <rect class="table" x="40" y="570" width="450" height="250" rx="4"/>
+  <path class="head" d="M44 570 H486 Q490 570 490 574 V616 H40 V574 Q40 570 44 570 Z"/>
+  <text class="name" x="265" y="600" text-anchor="middle">ApiTokens</text>
+  <text class="field" x="58" y="644">BIGINT UNSIGNED  token_id</text><text class="field" x="425" y="644">PK</text>
+  <text class="field" x="58" y="675">INT UNSIGNED  user_id</text><text class="field" x="425" y="675">FK</text>
+  <text class="field" x="58" y="706">CHAR(64)  token_hash</text><text class="field" x="425" y="706">UQ</text>
+  <text class="field" x="58" y="737">DATETIME  expires_at</text>
+  <text class="field" x="58" y="768">DATETIME  created_at</text>
+
+  <path class="link" d="M490 198 H550 V184 H610"/>
+  <text class="cardinality" x="500" y="187">1</text>
+  <text class="cardinality" x="584" y="173">0..*</text>
+  <text class="note" x="508" y="224">submits</text>
+
+  <path class="link" d="M265 445 V520 H550 V675 H610"/>
+  <text class="cardinality" x="278" y="466">1</text>
+  <text class="cardinality" x="584" y="664">0..*</text>
+  <text class="note" x="310" y="512">has sessions</text>
+</svg>
